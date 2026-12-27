@@ -1,0 +1,76 @@
+name: Publication quotidienne
+
+on:
+  schedule:
+    # Tous les jours à 18h37, heure de Paris. GitHub peut avoir un peu de retard.
+    - cron: "37 18 * * *"
+      timezone: "Europe/Paris"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulation : rien n'est publié"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # pour enregistrer queue.json après chaque publication
+
+concurrency:        # jamais deux publications en même temps
+  group: publish-daily
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Lancement à la main : la case cochée décide.
+      # Lancement automatique : la variable DRY_RUN du dépôt décide. Absente = simulation.
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.dry_run) || vars.DRY_RUN || 'true' }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}   # la dernière version de queue.json, même après une attente
+
+      - name: Installer Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Vérifier que le résultat pourra être enregistré
+        if: env.DRY_RUN == 'false'
+        run: git push --dry-run origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Publier
+        run: python publish.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+
+      - name: Enregistrer queue.json
+        # always() : si une plateforme a réussi et une autre échoué, la réussite est gardée.
+        if: always() && env.DRY_RUN == 'false'
+        run: |
+          if git diff --quiet -- queue.json; then
+            echo "Rien à enregistrer"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue.json
+          git commit -m "Publication du $(TZ=Europe/Paris date +%F) [skip ci]"
+          for essai in 1 2 3; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase origin "${GITHUB_REF_NAME}" || git rebase --abort || true
+            sleep 5
+          done
+          echo "::error::queue.json n'a pas pu être enregistré. Mets DRY_RUN sur true et note à la main la vidéo publiée, sinon elle repartira demain."
+          exit 1

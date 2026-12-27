@@ -1,0 +1,20 @@
+{
+  "platforms": ["youtube"],
+  "videos": [
+    {
+      "id": "drop-strike-001",
+      "enabled": false,
+      "title": "Drop Strike : premier largage",
+      "caption": "Exemple à remplacer. Mon FPS Drop Strike est en développement 🎯 #dropstrike #fps #indiegame #godot #gamedev",
+      "video_url": "https://github.com/TON-COMPTE/drop-strike-publisher/releases/download/videos/drop-strike-001.mp4"
+    },
+    {
+      "id": "drop-strike-002",
+      "enabled": false,
+      "title": "Drop Strike : la Villa Azure",
+      "caption": "Exemple à remplacer. Petit tour dans la Villa Azure 🏝️ #dropstrike #fps #indiegame #godot #gamedev",
+      "video_url": "https://github.com/TON-COMPTE/drop-strike-publisher/releases/download/videos/drop-strike-002.mp4",
+      "not_before": "2027-01-15"
+    }
+  ]
+}
