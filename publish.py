@@ -586,6 +586,13 @@ def run() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         checked: dict[str, Path] = {}
         for platform in active:
+            if dry:
+                try:
+                    note(platform, check_access(platform))
+                except PublishError as e:
+                    # Sans secrets, la simulation reste utile : c'est une information, pas un échec.
+                    missing = str(e).startswith("secret manquant")
+                    note(platform, f"{e}{' (à ajouter avant la vraie publication)' if missing else ''}", bad=not missing)
             locked = [i["id"] for i in queue["videos"] if result_of(i, platform).get("status") == "uploaded_private"]
             if locked:
                 # Une vidéo bloquée l'est pour de bon : on arrête d'en envoyer d'autres.
@@ -601,13 +608,6 @@ def run() -> int:
                 continue
             if len(todo) <= 3:
                 log(f"{platform} : plus que {len(todo)} vidéo(s) en attente", "warning")
-            if dry:
-                try:
-                    note(platform, check_access(platform))
-                except PublishError as e:
-                    # Sans secrets, la simulation reste utile : c'est une information, pas un échec.
-                    missing = str(e).startswith("secret manquant")
-                    note(platform, f"{e}{' (à ajouter avant la vraie publication)' if missing else ''}", bad=not missing)
 
             for item in todo[:MAX_TRIES_PER_RUN]:
                 try:
