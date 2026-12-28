@@ -5,8 +5,8 @@
   "videos": [
     {
       "id": "dama-street-test",
-      "title": "Dama Street : test du robot",
-      "caption": "Vidéo de test de l'outil drop-strike-publisher. Dama Street, le jeu de dames version rue, bientôt sur Android. #damastreet #jeudedames",
+      "title": "Joyeux Noël les joueurs de dames ! 🎄 #shorts",
+      "caption": "Vidéo de test, déjà publiée.",
       "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-test.mp4",
       "results": {
         "youtube": {
@@ -17,6 +17,48 @@
         }
       },
       "status": "published"
+    },
+    {
+      "id": "dama-street-regles",
+      "title": "Les règles en 10 secondes ⏱️ Tu sais jouer ? #shorts",
+      "caption": "Suis les lignes, saute pour manger, arrive au fond pour devenir dame. C'est tout !\nDama Street, le jeu de dames version rue. Bientôt sur Android.\nTu as un téléphone Android et tu veux tester ? Écris TEST en commentaire 👇\n\n#damastreet #jeudedames #jeudeplateau #jeumobile",
+      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-regles.mp4",
+      "not_before": "2027-01-06"
+    },
+    {
+      "id": "dama-street-1-contre-1",
+      "title": "1 contre 1 : qui va gagner ? ⚡ #shorts",
+      "caption": "Il ne reste qu'un pion de chaque côté. Tu aurais joué quoi à sa place ?\nDama Street, le jeu de dames version rue. Bientôt sur Android.\nTu as un téléphone Android et tu veux tester ? Écris TEST en commentaire 👇\n\n#damastreet #jeudedames #strategie #jeumobile",
+      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-1-contre-1.mp4",
+      "not_before": "2027-01-07"
+    },
+    {
+      "id": "dama-street-equipe",
+      "title": "Compose ton équipe : tu prends qui ? 🃏 #shorts",
+      "caption": "Sniper, Assassin, Joker ou Cowboy : choisis tes 3 personnages avant la partie.\nDama Street, le jeu de dames version rue. Bientôt sur Android.\nTu as un téléphone Android et tu veux tester ? Écris TEST en commentaire 👇\n\n#damastreet #jeudedames #personnages #jeumobile",
+      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-equipe.mp4",
+      "not_before": "2027-01-08"
+    },
+    {
+      "id": "dama-street-joker",
+      "title": "Le Joker lance une dynamite aux dames 🧨 #shorts",
+      "caption": "Dans le mode Spécial, chaque pion a son pouvoir. Le Joker, lui, fait tout sauter.\nDama Street, le jeu de dames version rue. Bientôt sur Android.\nTu as un téléphone Android et tu veux tester ? Écris TEST en commentaire 👇\n\n#damastreet #jeudedames #pouvoirs #jeumobile",
+      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-joker.mp4",
+      "not_before": "2027-01-09"
+    },
+    {
+      "id": "dama-street-1-contre-6",
+      "title": "Seul contre 6 : il s'en sort ? 😱 #shorts",
+      "caption": "Un seul pion orange face à 6 bleus dans le stade. Impossible ou pas ?\nDama Street, le jeu de dames version rue. Bientôt sur Android.\nTu as un téléphone Android et tu veux tester ? Écris TEST en commentaire 👇\n\n#damastreet #jeudedames #defi #jeumobile",
+      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-1-contre-6.mp4",
+      "not_before": "2027-01-10"
+    },
+    {
+      "id": "dama-street-sniper",
+      "title": "Le Sniper tire sans bouger 🎯 #shorts",
+      "caption": "Dans le mode Spécial, le Sniper capture un pion à distance. Quel pouvoir tu choisirais ?\nDama Street, le jeu de dames version rue. Bientôt sur Android.\nTu as un téléphone Android et tu veux tester ? Écris TEST en commentaire 👇\n\n#damastreet #jeudedames #pouvoirs #jeumobile",
+      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-sniper.mp4",
+      "not_before": "2027-01-11"
     }
   ]
 }
