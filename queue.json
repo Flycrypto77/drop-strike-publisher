@@ -1,11 +1,22 @@
 {
-  "platforms": ["youtube"],
+  "platforms": [
+    "youtube"
+  ],
   "videos": [
     {
       "id": "dama-street-test",
       "title": "Dama Street : test du robot",
       "caption": "Vidéo de test de l'outil drop-strike-publisher. Dama Street, le jeu de dames version rue, bientôt sur Android. #damastreet #jeudedames",
-      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-test.mp4"
+      "video_url": "https://github.com/Flycrypto77/drop-strike-publisher/releases/download/videos/dama-street-test.mp4",
+      "results": {
+        "youtube": {
+          "status": "published",
+          "at": "2026-12-28T18:38:51+01:00",
+          "id": "Mur060LrH7M",
+          "url": "https://youtube.com/shorts/Mur060LrH7M"
+        }
+      },
+      "status": "published"
     }
   ]
 }
